@@ -18,15 +18,18 @@ These are the optimizer variables
 
 ## Loop through players
 
-`for player in all_players:`
-    `if player.lock:`
-        `varables.append(solver.IntVar(1,1,player.name))`
-    `elif player.ban:`
-        `varables.append(solver.IntVar(0,0,player.name))`
-    `else:`
-        `varables.append(solver.IntVar(0,1,player.name))`
-
+```
+for player in all_players:
+    if player.lock:
+        varables.append(solver.IntVar(1,1,player.name))
+    elif player.ban:
+        varables.append(solver.IntVar(0,0,player.name))
+    else:
+        varables.append(solver.IntVar(0,1,player.name))
+```
 ## Objective function
 
-`for i, player in enumerate(all_players):`
-    `objective.SetCoefficient(variables[i], player.projected)`
+```
+for i, player in enumerate(all_players):
+    objective.SetCoefficient(variables[i], player.projected)
+```
